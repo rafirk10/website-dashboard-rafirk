@@ -1,74 +1,84 @@
 :root{
     --bg-color1: #1F1F1F;
     --bg-color2: #2a2b2d;
-    --text-color: #fff; /* Tambahkan variabel untuk warna teks default */
-    --input-bg: var(--bg-color2); /* Tambahkan variabel untuk warna input default */
-    --search-btn-bg: #fff; /* Tambahkan variabel untuk warna search button default */
-    --search-btn-text: #000; /* Tambahkan variabel untuk warna teks search button default */
+    --text-color: #fff;
+    --input-bg: var(--bg-color2);
+    --search-btn-bg: #fff;
+    --search-btn-text: #000;
     --aqi-1: #d4e157;
     --aqi-2: #ffee58;
     --aqi-3: #ffca28;
     --aqi-4: #ff7043;
     --aqi-5: #ef5350;
-
 }
+
 *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
+
 body{
     min-height: 100vh;
     background-color: var(--bg-color1);
     color: var(--text-color);
-    font-family: sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     display: flex;
     justify-content: center;
     padding: 0 15px;
     margin-top: 20px;
+    transition: background-color 0.3s ease;
+}
+
+/* Container untuk membatasi lebar maksimum */
+body > * {
+    max-width: 1400px;
+    width: 100%;
 }
 
 /* Light Mode Styles */
 body.light-mode{
-    --bg-color1: #1bbef0; /* Lighter background */
-    --bg-color2: #ffffff; /* White card background */
-    --text-color: #333; /* Darker text */
-    --input-bg: #e9ecef; /* Lighter input background */
-    --search-btn-bg: #343a40; /* Darker search button */
-    --search-btn-text: #fff; /* White text on search button */
+    --bg-color1: #1bbef0;
+    --bg-color2: #ffffff;
+    --text-color: #333;
+    --input-bg: #e9ecef;
+    --search-btn-bg: #343a40;
+    --search-btn-text: #fff;
 }
 
-/* Update elemen yang menggunakan warna teks/latar */
 body.light-mode .card p {
-    color: #6c757d; /* Abu-abu sedang untuk teks kecil */
+    color: #6c757d;
 }
 
 body.light-mode .card-footer p {
-    color: var(--text-color); /* Gunakan variabel teks utama */
+    color: var(--text-color);
 }
 
 body.light-mode .header #city_input{
     background-color: var(--input-bg);
     color: var(--text-color);
 }
+
 body.light-mode .header #searchBtn{
     background-color: var(--search-btn-bg);
     color: var(--search-btn-text);
 }
+
 body.light-mode .header #locationBtn{
-    background-color: #fcd527; /* Warna biru untuk location button di light mode */
+    background-color: #fcd527;
 }
+
 body.light-mode .header h2{
     color: var(--text-color);
 }
 
-/* Light Mode for Quick Access */
 body.light-mode .quick-list .city-item {
-    background-color: var(--input-bg); /* Lighter background */
+    background-color: var(--input-bg);
     color: var(--text-color);
 }
+
 body.light-mode .quick-list .city-item:hover {
-    background-color: #dee2e6; /* Lighter hover */
+    background-color: #dee2e6;
 }
 
 hr{
@@ -78,33 +88,35 @@ hr{
 .favorite-toggle-btn {
     border: none;
     font-size: 16px;
-    padding: 12px;
+    padding: 12px 16px;
     border-radius: 25px;
-    background-color: #f13427; /* Warna yang sama dengan location button */
+    background-color: #f13427;
     color: #fff;
     cursor: pointer;
-    transition: background-color 0.3s;
+    transition: all 0.3s ease;
+    white-space: nowrap;
 }
 
 .favorite-toggle-btn:hover {
     opacity: 0.8;
+    transform: translateY(-2px);
 }
 
-/* Quick Access Section (Favorit & Riwayat) */
+/* Quick Access Section */
 .quick-access-section {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 15px;
     margin-bottom: 20px;
 }
 
 .quick-access-card {
-    flex: 1; /* Agar kedua card mengambil lebar yang sama */
     padding: 15px;
 }
 
 .quick-access-card h2 {
     font-size: 18px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -113,24 +125,25 @@ hr{
 .quick-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
 }
 
 .quick-list .city-item {
-    padding: 8px 12px;
+    padding: 8px 14px;
     border-radius: 20px;
-    background-color: var(--bg-color1); /* Gunakan bg-color1 untuk kontras */
+    background-color: var(--bg-color1);
     color: var(--text-color);
     cursor: pointer;
     font-size: 14px;
-    transition: background-color 0.2s;
+    transition: all 0.2s ease;
     display: flex;
     align-items: center;
     gap: 5px;
 }
 
 .quick-list .city-item:hover {
-    background-color: #343a40; /* Sedikit lebih gelap saat hover */
+    background-color: #343a40;
+    transform: translateY(-2px);
 }
 
 .quick-list .city-item button {
@@ -140,6 +153,11 @@ hr{
     cursor: pointer;
     padding: 0;
     margin-left: 5px;
+    transition: opacity 0.2s;
+}
+
+.quick-list .city-item button:hover {
+    opacity: 0.7;
 }
 
 .quick-list .city-item i.fa-xmark {
@@ -147,98 +165,133 @@ hr{
     opacity: 0.7;
 }
 
+/* Header Styles */
 .header{
     position: sticky;
+    top: 0;
     background-color: var(--bg-color1);
     display: flex;
-    gap: 10px;
+    gap: 15px;
     width: 100%;
-    /* KOREKSI: Gunakan space-between untuk memisahkan judul dan kontrol */
     justify-content: space-between; 
     align-items: center; 
-    /* Hapus gap dan atur ulang layout */
     padding: 15px 0;
-    flex-wrap: wrap; /* Izinkan wrap jika layar kecil */
-  
-  & h2{
-      /* Agar judul di kiri */
-      margin-right: auto;
-  }
-
-  & .header-controls{ /* Gaya untuk div kontrol baru */
-      display: flex;
-      gap: 10px;
-      margin-left: auto; /* Dorong ke kanan atas */
-  }
-
-  & .control-btn{ /* Gaya dasar untuk tombol switch */
-      border: none;
-      font-size: 16px;
-      padding: 10px 12px;
-      border-radius: 20px;
-      background-color: var(--bg-color2); /* Warna dari card */
-      color: var(--text-color);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      transition: background-color 0.3s, color 0.3s;
-  }
-  
-  
-  & .control-btn:hover{
-      opacity: 0.8;
-  }
-
-.header #city_input{
-    flex-grow: 1;
+    flex-wrap: wrap;
+    z-index: 100;
 }
 
-  & #city_input{
+.header h2{
+    margin-right: auto;
+    font-size: clamp(20px, 4vw, 28px);
+}
+
+.header .header-controls{
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+    align-items: center;
+}
+
+.header .control-btn{
+    border: none;
+    font-size: 16px;
+    padding: 10px 14px;
+    border-radius: 20px;
+    background-color: var(--bg-color2);
+    color: var(--text-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.header .control-btn:hover{
+    opacity: 0.8;
+    transform: translateY(-2px);
+}
+
+.header .weather-input{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.header #city_input{
+    flex: 1;
+    min-width: 200px;
     background-color: var(--bg-color2);
     border: none;
-    padding: 12px;
+    padding: 12px 20px;
     font-size: 16px;
     border-radius: 25px;
     color: #fff;
-    &:focus{
-        outline: none;
-    }
-  }
-  & #searchBtn{
-    background-color: var(--search-btn-bg); /* Gunakan variabel */
-    color: var(--search-btn-text); /* Gunakan variabel */
+    transition: all 0.3s ease;
+}
+
+.header #city_input:focus{
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+.header #searchBtn{
+    background-color: var(--search-btn-bg);
+    color: var(--search-btn-text);
     border: none;
     font-size: 16px;
-    padding: 12px;
+    padding: 12px 24px;
     border-radius: 25px;
     cursor: pointer;
-  }
-  & #locationBtn{
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.header #searchBtn:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.header #locationBtn{
     border: none;
     font-size: 16px;
-    padding: 12px;
+    padding: 12px 16px;
     border-radius: 25px;
     background-color: #ff9100;
     cursor: pointer;
-  }
+    transition: all 0.3s ease;
 }
 
+.header #locationBtn:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Card Styles */
 .card{
     background-color: var(--bg-color2);
     padding: 15px;
     border-radius: 15px;
     margin-bottom: 15px;
-    & p{
-        font-size: 14px;
-        color: #999;
-    }
-    & h2{
-        font-size: 32px;
-        font-weight: 500;
-    }
+    transition: transform 0.2s ease;
 }
 
-/* --- STYLING POP-UP ERROR --- */
+.card:hover{
+    transform: translateY(-2px);
+}
+
+.card p{
+    font-size: 14px;
+    color: #999;
+}
+
+.card h2{
+    font-size: 32px;
+    font-weight: 500;
+}
+
+/* Error Popup */
 .error-popup {
     position: fixed;
     top: 0;
@@ -246,7 +299,7 @@ hr{
     width: 100%;
     height: 100%;
     background-color: rgba(0, 0, 0, 0.7);
-    display: none; /* Default: Sembunyikan */
+    display: none;
     justify-content: center;
     align-items: center;
     z-index: 1000; 
@@ -258,12 +311,13 @@ hr{
     padding: 30px;
     border-radius: 12px;
     text-align: center;
-    max-width: 350px;
+    max-width: 90%;
+    width: 350px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
 }
 
 .error-popup h3 {
-    color: #ff4d4d; /* Merah untuk peringatan */
+    color: #ff4d4d;
     margin-bottom: 10px;
 }
 
@@ -280,206 +334,313 @@ hr{
     border-radius: 6px;
     cursor: pointer;
     font-weight: bold;
-    transition: background-color 0.2s;
+    transition: all 0.2s ease;
 }
 
 .error-popup button:hover {
     background-color: #e63939;
+    transform: scale(1.05);
 }
 
+/* Weather Data Grid */
 .weather-data{
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    & .weather-left{
-        grid-column: span 1;
-        & .current-weather{
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            & h2{
-                margin: 7px 0;
-            }
-            & p{
-                color: #fff;
-            }
-        }
-        & .card-footer p{
-            font-size: 14px;
-            margin-bottom: 12px;
-        }
-        & .forecast-item{
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            place-items: center;
-            margin-bottom: 15px;
-            & .icon-wrapper{
-                display: flex;
-                align-items: center;
-            }
-        }
-    }   
-    & .weather-right{
-        grid-column: span 3;
-        & h2{
-            margin-bottom: 10px;
-        }
-        & .highlights{
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            column-gap: 15px;
-            & .card:nth-of-type(1),
-            & .card:nth-of-type(2){
-                grid-column: span 2;
-            }
-            & .card-head{
-                display: flex;
-                justify-content: space-between;
-                margin-bottom: 10px;
-                & .air-index{
-                    color: #000;
-                    padding: 5px 10px;
-                    border-radius: 15px;
-                    &.aqi-1{
-                        background-color: var(--aqi-1);
-                    }
-                    &.aqi-2{
-                        background-color: var(--aqi-2);
-                    }
-                    &.aqi-3{
-                        background-color: var(--aqi-3);
-                    }
-                    &.aqi-4{
-                        background-color: var(--aqi-4);
-                    }
-                    &.aqi-5{
-                        background-color: var(--aqi-5);
-                    }
-                }
-            }
-            & .air-indices{
-                display: grid;
-                grid-template-columns: repeat(4, 1fr);
-                place-items: center;
-                & p{
-                    text-align: center;
-                }
-            }
-            & .sunrise-sunset{
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                & .item{
-                    display: flex;
-                    align-items: center;
-                    gap: 10px;
-                    & h2{
-                        margin-top: 15px;
-                    }
-                }
-            }
-            & .card-item{
-                display: flex;
-                justify-content: space-between;
-            }
-        }
-        & .hourly-forecast{
-            display: grid;
-            grid-template-columns: repeat(8, 1fr);
-            column-gap: 10px;
-            & .card{
-                text-align: center;
-            }
-        }
-    }
+    grid-template-columns: minmax(280px, 1fr) 3fr;
+    gap: 15px;
 }
+
+.weather-data .weather-left{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.weather-data .weather-left .current-weather{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.weather-data .weather-left .current-weather h2{
+    margin: 7px 0;
+    font-size: clamp(28px, 5vw, 36px);
+}
+
+.weather-data .weather-left .current-weather p{
+    color: #fff;
+}
+
+.weather-data .weather-left .card-footer p{
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.weather-data .weather-left .day-forecast{
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.weather-data .weather-left .forecast-item{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+    min-width: 0;
+}
+
+.weather-data .weather-left .forecast-item .icon-wrapper{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.weather-data .weather-left .forecast-item p{
+    font-size: clamp(11px, 2vw, 14px);
+}
+
+/* Weather Right Section */
+.weather-data .weather-right h2{
+    margin-bottom: 10px;
+}
+
+.weather-data .weather-right .highlights{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.weather-data .weather-right .highlights .card:nth-of-type(1),
+.weather-data .weather-right .highlights .card:nth-of-type(2){
+    grid-column: span 2;
+}
+
+.weather-data .weather-right .highlights .card-head{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.weather-data .weather-right .highlights .air-index{
+    color: #000;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.weather-data .weather-right .highlights .air-index.aqi-1{
+    background-color: var(--aqi-1);
+}
+
+.weather-data .weather-right .highlights .air-index.aqi-2{
+    background-color: var(--aqi-2);
+}
+
+.weather-data .weather-right .highlights .air-index.aqi-3{
+    background-color: var(--aqi-3);
+}
+
+.weather-data .weather-right .highlights .air-index.aqi-4{
+    background-color: var(--aqi-4);
+}
+
+.weather-data .weather-right .highlights .air-index.aqi-5{
+    background-color: var(--aqi-5);
+}
+
+.weather-data .weather-right .highlights .air-indices{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+    gap: 10px;
+    text-align: center;
+}
+
+.weather-data .weather-right .highlights .sunrise-sunset{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+}
+
+.weather-data .weather-right .highlights .sunrise-sunset .item{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.weather-data .weather-right .highlights .sunrise-sunset .item h2{
+    margin-top: 15px;
+}
+
+.weather-data .weather-right .highlights .card-item{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Hourly Forecast */
+.weather-data .weather-right .hourly-forecast{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scrollbar-width: thin;
+}
+
+.weather-data .weather-right .hourly-forecast::-webkit-scrollbar {
+    height: 6px;
+}
+
+.weather-data .weather-right .hourly-forecast::-webkit-scrollbar-track {
+    background: var(--bg-color1);
+    border-radius: 10px;
+}
+
+.weather-data .weather-right .hourly-forecast::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+.weather-data .weather-right .hourly-forecast .card{
+    text-align: center;
+    min-width: 80px;
+}
+
+/* Tablet View */
 @media(max-width: 1100px){
     .weather-data{
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: minmax(250px, 1fr) 2fr;
     }
-    .weather-data .weather-right{
-        grid-column: span 2;
-    }
+    
     .weather-data .weather-right .highlights{
-        grid-template-columns: repeat(3, 1fr);
-    }
-    .weather-data .weather-right .highlights .card:nth-of-type(1){
-        grid-column: span 3;
-    }
-    .weather-data .weather-right .hourly-forecast{
-        grid-template-columns: repeat(6, 1fr);
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     }
 }
 
-@media(max-width: 1040px){
+@media(max-width: 900px){
     .weather-data{
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr;
     }
-    .weather-data .weather-right{
+    
+    .weather-data .weather-right .highlights .card:nth-of-type(1),
+    .weather-data .weather-right .highlights .card:nth-of-type(2){
         grid-column: span 1;
     }
-    .weather-data .weather-right .highlights{
-        grid-template-columns: repeat(2, 1fr);
-    }
-    .weather-data .weather-right .highlights .card:nth-of-type(1){
-        grid-column: span 2;
-    }
-    .weather-data .weather-right .hourly-forecast{
-        grid-template-columns: repeat(4, 1fr);
+    
+    .quick-access-section {
+        grid-template-columns: 1fr;
     }
 }
 
-@media(max-width: 850px){   /* ✅ perbaikan typo */
-    .weather-data{
-        grid-template-columns: 1fr; /* Semua card deret ke bawah */
-    }
-    .weather-data .weather-right{
-        grid-column: span 1;
-    }
-    .weather-data .weather-right .highlights{
-        grid-template-columns: 1fr; /* Semua card 1 kolom */
-    }
-    .weather-data .weather-right .hourly-forecast{
-        grid-template-columns: repeat(2, 1fr); /* jam perkecil */
-    }
-}
-
+/* Mobile View */
 @media(max-width: 660px){
+    body{
+        padding: 0 10px;
+        margin-top: 10px;
+    }
+    
     .header{
         flex-direction: column;
-        align-items: flex-start; /* Alignment for mobile view */
+        align-items: stretch;
+        gap: 10px;
+        padding: 10px 0;
+    }
+    
+    .header h2{
+        margin-bottom: 0;
+        margin-right: 0;
+        text-align: center;
+    }
+    
+    .header .header-controls{
+        order: -1;
+        margin-left: 0;
+        width: 100%;
         justify-content: center;
     }
-    .header h2{
-        margin-bottom: 8px;
-        margin-right: 0;
-    }
-    .header .header-controls{
-        order: -1; /* Pindahkan kontrol ke atas/baris baru */
-        margin-left: 0;
-        margin-bottom: 10px;
-        width: 100%;
-        justify-content: flex-end; /* Kontrol tetap di kanan */
-    }
+    
     .header .weather-input{
         width: 100%;
-        display: flex;
         flex-direction: column;
+        gap: 8px;
+    }
+    
+    .header #city_input{
+        width: 100%;
+        min-width: 0;
     }
 
     .header #searchBtn, 
     .header #locationBtn, 
     .header .favorite-toggle-btn {
         width: 100%;
-        margin-bottom: 10px;
+        justify-content: center;
     }
-
-    .quick-access-section {
-        flex-direction: column;
-        gap: 10px; /* Kurangi gap */
+    
+    .weather-data .weather-left .day-forecast{
+        overflow-x: auto;
+        padding-bottom: 10px;
+        scrollbar-width: thin;
+        gap: 5px;
     }
+    
+    .weather-data .weather-left .day-forecast::-webkit-scrollbar {
+        height: 6px;
+    }
+    
+    .weather-data .weather-left .day-forecast::-webkit-scrollbar-track {
+        background: var(--bg-color1);
+        border-radius: 10px;
+    }
+    
+    .weather-data .weather-left .day-forecast::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 10px;
+    }
+    
+    .weather-data .weather-left .forecast-item{
+        min-width: 65px;
+    }
+    
+    .weather-data .weather-right .highlights{
+        grid-template-columns: 1fr;
+    }
+    
+    .weather-data .weather-right .hourly-forecast{
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    }
+    
+    .card{
+        padding: 12px;
+    }
+    
+    .card h2{
+        font-size: 24px;
+    }
+}
 
-    #city_input, #searchBtn, #locationBtn{
-        width: 100%;
-        margin-bottom: 10px;
+/* Extra Small Mobile */
+@media(max-width: 380px){
+    .header .control-btn,
+    .favorite-toggle-btn{
+        font-size: 14px;
+        padding: 8px 12px;
+    }
+    
+    .quick-list .city-item{
+        font-size: 13px;
+        padding: 6px 10px;
+    }
+    
+    .weather-data .weather-left .forecast-item{
+        min-width: 55px;
     }
 }
